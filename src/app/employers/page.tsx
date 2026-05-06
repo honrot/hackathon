@@ -11,6 +11,15 @@ interface Student {
   courses: string[];
 }
 
+interface StudentProfile {
+  firstName: string;
+  lastName: string;
+  email: string;
+  program: string;
+  courses: string[];
+  bio: string;
+}
+
 export default function EmployersPage() {
   const [students, setStudents] = useState<Student[]>([]);
   const [selectedCourse, setSelectedCourse] = useState<string>('');
@@ -18,16 +27,40 @@ export default function EmployersPage() {
   const [availableCourses, setAvailableCourses] = useState<string[]>([]);
 
   useEffect(() => {
-    fetch('/students.json')
-      .then((res) => res.json())
-      .then((data: Student[]) => {
-        setStudents(data);
-        // Extract unique courses
-        const courses = Array.from(
-          new Set(data.flatMap((student) => student.courses))
-        ).sort();
-        setAvailableCourses(courses as string[]);
-      });
+    const loadStudents = async () => {
+      const response = await fetch('/students.json');
+      const data: Student[] = await response.json();
+
+      const authData = localStorage.getItem('auth');
+      let mergedStudents = data;
+
+      if (authData) {
+        try {
+          const parsed = JSON.parse(authData) as { studentProfile?: StudentProfile | null };
+          if (parsed.studentProfile) {
+            mergedStudents = [
+              {
+                id: 1000,
+                firstName: parsed.studentProfile.firstName,
+                lastName: parsed.studentProfile.lastName,
+                email: parsed.studentProfile.email,
+                program: parsed.studentProfile.program,
+                courses: parsed.studentProfile.courses,
+              },
+              ...data,
+            ];
+          }
+        } catch {
+          mergedStudents = data;
+        }
+      }
+
+      setStudents(mergedStudents);
+      const courses = Array.from(new Set(mergedStudents.flatMap((student) => student.courses))).sort();
+      setAvailableCourses(courses);
+    };
+
+    loadStudents();
   }, []);
 
   useEffect(() => {
@@ -43,7 +76,7 @@ export default function EmployersPage() {
 
   return (
     <main className='mx-auto max-w-7xl px-6 py-10 lg:px-8'>
-      <div className='mb-10 rounded-[2rem] border border-slate-200 bg-white p-8 shadow-sm'>
+      <div className='mb-10 rounded-4xl border border-slate-200 bg-white p-8 shadow-sm'>
         <p className='text-sm font-semibold uppercase tracking-[0.2em] text-slate-400'>Employer view</p>
         <h1 className='mt-3 text-4xl font-black tracking-tight text-slate-900'>Student Hiring Directory</h1>
         <p className='mt-4 max-w-3xl text-lg leading-8 text-slate-600'>Browse students by program or course and connect with candidates who match your hiring needs.</p>

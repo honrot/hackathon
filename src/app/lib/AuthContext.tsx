@@ -2,12 +2,23 @@
 
 import { createContext, useContext, useState, ReactNode, useEffect } from 'react';
 
+interface StudentProfile {
+  firstName: string;
+  lastName: string;
+  email: string;
+  program: string;
+  courses: string[];
+  bio: string;
+}
+
 interface AuthContextType {
   isAuthenticated: boolean;
   userEmail: string | null;
+  studentProfile: StudentProfile | null;
   login: (email: string) => void;
   register: (email: string) => void;
   logout: () => void;
+  saveStudentProfile: (profile: StudentProfile) => void;
 }
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
@@ -15,21 +26,31 @@ const AuthContext = createContext<AuthContextType | undefined>(undefined);
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [userEmail, setUserEmail] = useState<string | null>(null);
+  const [studentProfile, setStudentProfile] = useState<StudentProfile | null>(null);
+  const [isHydrated, setIsHydrated] = useState(false);
 
   // Load from localStorage on mount
   useEffect(() => {
     const savedAuth = localStorage.getItem('auth');
     if (savedAuth) {
-      const { isAuthenticated: auth, userEmail: email } = JSON.parse(savedAuth);
+      const { isAuthenticated: auth, userEmail: email, studentProfile: profile } = JSON.parse(savedAuth);
       setIsAuthenticated(auth);
       setUserEmail(email);
+      setStudentProfile(profile ?? null);
     }
+    setIsHydrated(true);
   }, []);
 
-  // Save to localStorage whenever auth state changes
   useEffect(() => {
-    localStorage.setItem('auth', JSON.stringify({ isAuthenticated, userEmail }));
-  }, [isAuthenticated, userEmail]);
+    if (!isHydrated) {
+      return;
+    }
+
+    localStorage.setItem(
+      'auth',
+      JSON.stringify({ isAuthenticated, userEmail, studentProfile })
+    );
+  }, [isAuthenticated, userEmail, studentProfile, isHydrated]);
 
   const login = (email: string) => {
     setIsAuthenticated(true);
@@ -44,10 +65,17 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const logout = () => {
     setIsAuthenticated(false);
     setUserEmail(null);
+    setStudentProfile(null);
+  };
+
+  const saveStudentProfile = (profile: StudentProfile) => {
+    setIsAuthenticated(true);
+    setStudentProfile(profile);
+    setUserEmail(profile.email);
   };
 
   return (
-    <AuthContext.Provider value={{ isAuthenticated, userEmail, login, register, logout }}>
+    <AuthContext.Provider value={{ isAuthenticated, userEmail, studentProfile, login, register, logout, saveStudentProfile }}>
       {children}
     </AuthContext.Provider>
   );
