@@ -1,0 +1,66 @@
+[
+  {
+    "id": 1,
+    "firstName": "John",
+    "lastName": "Smith",
+    "email": "john.smith@example.com",
+    "program": "Computer Science",
+    "courses": ["Web Development", "Data Structures", "Database Design"]
+  },
+  {
+    "id": 2,
+    "firstName": "Sarah",
+    "lastName": "Johnson",
+    "email": "sarah.johnson@example.com",
+    "program": "Software Engineering",
+    "courses": ["Web Development", "Cloud Computing", "DevOps"]
+  },
+  {
+    "id": 3,
+    "firstName": "Michael",
+    "lastName": "Chen",
+    "email": "michael.chen@example.com",
+    "program": "Computer Science",
+    "courses": ["Machine Learning", "Data Structures", "Artificial Intelligence"]
+  },
+  {
+    "id": 4,
+    "firstName": "Emily",
+    "lastName": "Davis",
+    "email": "emily.davis@example.com",
+    "program": "Information Technology",
+    "courses": ["Database Design", "Cloud Computing", "Cybersecurity"]
+  },
+  {
+    "id": 5,
+    "firstName": "David",
+    "lastName": "Wilson",
+    "email": "david.wilson@example.com",
+    "program": "Software Engineering",
+    "courses": ["Web Development", "Mobile Development", "DevOps"]
+  },
+  {
+    "id": 6,
+    "firstName": "Jessica",
+    "lastName": "Martinez",
+    "email": "jessica.martinez@example.com",
+    "program": "Computer Science",
+    "courses": ["Web Development", "Artificial Intelligence", "Data Structures"]
+  },
+  {
+    "id": 7,
+    "firstName": "Alex",
+    "lastName": "Thompson",
+    "email": "alex.thompson@example.com",
+    "program": "Information Technology",
+    "courses": ["Cybersecurity", "Database Design", "Cloud Computing"]
+  },
+  {
+    "id": 8,
+    "firstName": "Lauren",
+    "lastName": "Anderson",
+    "email": "lauren.anderson@example.com",
+    "program": "Software Engineering",
+    "courses": ["Mobile Development", "Web Development", "Cybersecurity"]
+  }
+]
